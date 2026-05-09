@@ -14,7 +14,7 @@ def formata_numero(valor, prefixo=''):
 
 st.title('DASHBOARD DE VENDAS :shopping_cart:')
 
-url = 'https://labdados.com/produtos'
+# url = 'https://labdados.com/produtos'
 regioes = ['Brasil', 'Centro-Oeste', 'Nordeste', 'Norte', 'Sudeste', 'Sul']
 
 st.sidebar.title('Filtros')
@@ -32,9 +32,9 @@ else:
 query_string = {'regiao': regiao.lower(),
                 'ano': ano}
 
-response = requests.get(url, params=query_string)
-dados = pd.DataFrame.from_dict(response.json())
-dados['Data da Compra'] = pd.to_datetime(dados['Data da Compra'], format='%d/%m/%Y')
+# response = requests.get(url, params=query_string)
+dados = pd.read_csv('dados.csv')
+dados['Data da Compra'] = pd.to_datetime(dados['Data da Compra'])
 
 filtro_vendedores = st.sidebar.multiselect('Vendedores', dados['Vendedor'].unique())
 if filtro_vendedores:

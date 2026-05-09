@@ -15,11 +15,11 @@ def mensagem_sucesso():
 
 st.title('DADOS BRUTOS')
 
-url = 'https://labdados.com/produtos'
+# url = 'https://labdados.com/produtos'
 
-response = requests.get(url)
-dados = pd.DataFrame.from_dict(response.json())
-dados['Data da Compra'] = pd.to_datetime(dados['Data da Compra'], format='%d/%m/%Y')
+# response = requests.get(url)
+dados = pd.read_csv('dados.csv')
+dados['Data da Compra'] = pd.to_datetime(dados['Data da Compra'])
 
 ## Filtros
 with st.expander('Colunas'):
