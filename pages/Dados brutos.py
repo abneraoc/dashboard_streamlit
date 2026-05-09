@@ -10,7 +10,7 @@ def converte_csv(df):
 def mensagem_sucesso():
     sucesso = st.success('Arquivo baixado com sucesso!', icon='✅')
     time.sleep(5)
-    sucesso.empty
+    sucesso.empty()
 
 
 st.title('DADOS BRUTOS')
